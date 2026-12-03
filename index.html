@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7ff">
+  <meta name="description" content="Parking Puzzle — головоломка с разноцветными автобусами и пассажирами.">
+  <title>Parking Puzzle — головоломка с автобусами</title>
+  <link rel="icon" href="media/favicon.png" type="image/png">
+  <style>
+    @font-face {
+      font-family: Nunito;
+      src: url("media/Nunito-ExtraBold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #172f49;
+      background: #e6ecf5;
+      --heading: Nunito, "Trebuchet MS", system-ui, sans-serif;
+      --muted: #465e73;
+      --line: #91abc34d;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #155dbd; outline-offset: 4px; }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 82% 13%, #b8e4ff 0, transparent 46%),
+        radial-gradient(ellipse at 11% 44%, #fff1be 0, transparent 49%),
+        linear-gradient(160deg, #edfbff, #f8f6e8 61%, #e8eefb);
+    }
+
+    .scenery {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .scenery::after {
+      position: absolute;
+      right: -2.75rem;
+      bottom: 6rem;
+      width: 35rem;
+      height: 7rem;
+      border-block: 4px solid #ffffff9e;
+      background: repeating-linear-gradient(90deg, transparent 0 6.8rem, #ffffff9e 6.8rem 7rem);
+      transform: rotate(-24deg);
+      content: "";
+    }
+
+    .container { width: min(72rem, calc(100% - 5rem)); margin-inline: auto; }
+
+    .site-header, .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .site-header { min-height: 5.25rem; border-bottom: 1px solid var(--line); }
+
+    .studio {
+      color: #172f49;
+      font: 800 1.5rem/1 var(--heading);
+      letter-spacing: -.035em;
+    }
+
+    .studio span { color: #155ebd; }
+
+    .header-link {
+      padding: .6rem 1rem;
+      border: 1px solid #aec5d9;
+      border-radius: 999px;
+      background: #ffffffa6;
+      color: #173c60;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .header-link:hover { border-color: #155ebd; }
+    main { flex: 1 0 auto; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.7rem);
+      min-height: 31rem;
+      padding-block: 2rem 3.4rem;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin: 0 0 1.1rem;
+      color: #355771;
+      font-size: .875rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 1.6rem;
+      height: 3px;
+      border-radius: 1rem;
+      background: #1466c2;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      color: #16344e;
+      font: 800 clamp(3.8rem, 7.7vw, 7.1rem)/.87 var(--heading);
+      letter-spacing: -.075em;
+      text-shadow: 0 .04em #fff;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: .11em;
+      color: #175ebc;
+    }
+
+    .intro {
+      max-width: 24rem;
+      margin: 1.75rem 0 0;
+      color: #314d64;
+      font-size: clamp(1.05rem, 1.65vw, 1.23rem);
+      line-height: 1.6;
+    }
+
+    .illustration {
+      position: relative;
+      min-width: 0;
+      margin: 0;
+      padding: 0 .5rem 1.6rem 0;
+    }
+
+    .scene {
+      overflow: hidden;
+      padding: .45rem;
+      border: 1px solid #fffffffa;
+      border-radius: clamp(1.2rem, 3vw, 2rem);
+      background: #ffffffca;
+      box-shadow: 0 1.1rem 2.8rem #2c5a8738, 0 .3rem .6rem #2c5a8720;
+      transform: rotate(-3deg);
+    }
+
+    .scene img {
+      width: 100%;
+      height: auto;
+      border-radius: clamp(.85rem, 2.5vw, 1.55rem);
+    }
+
+    .icon-frame {
+      position: absolute;
+      right: 3%;
+      bottom: 0;
+      width: 28%;
+      padding: clamp(.2rem, .5vw, .4rem);
+      border: 1px solid white;
+      border-radius: 25%;
+      background: #fff;
+      box-shadow: 0 .55rem 1.35rem #24436e5c;
+      transform: rotate(7deg);
+    }
+
+    .icon-frame img { width: 100%; height: auto; border-radius: 21%; }
+
+    .platforms {
+      margin-bottom: 2.3rem;
+      padding: 1.35rem clamp(1rem, 3vw, 2rem) 1.6rem;
+      border: 1px solid #fff;
+      border-radius: 1.5rem;
+      background: #ffffffb8;
+      box-shadow: 0 .75rem 2.2rem #284a7517, 0 0 0 1px #526f8d13;
+      scroll-margin-block: 1rem;
+    }
+
+    .platforms-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .3rem 1rem;
+      margin-bottom: .95rem;
+    }
+
+    h2 {
+      margin: 0;
+      font: 800 clamp(1.45rem, 2.6vw, 1.85rem)/1.2 var(--heading);
+      letter-spacing: -.025em;
+    }
+
+    .platform-status { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .store-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .85rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .store-list li { display: flex; min-width: 0; }
+
+    .store {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: clamp(.55rem, 1.4vw, 1rem);
+      min-height: 4.65rem;
+      min-width: 0;
+      padding: .7rem clamp(.65rem, 1.5vw, 1rem);
+      border: 1px solid var(--store-border);
+      border-radius: 1rem;
+      background: linear-gradient(135deg, var(--store-light), var(--store-dark));
+      box-shadow: inset 0 1px #ffffff18, 0 .25rem .55rem #172f4926;
+      color: white;
+      font: inherit;
+      text-align: left;
+    }
+
+    .store:disabled { opacity: 1; cursor: default; }
+    .store--rustore { --store-light: #18476f; --store-dark: #112e49; --store-border: #648fc2; }
+    .store--huawei { --store-light: #63293d; --store-dark: #3a1c30; --store-border: #ad637a; }
+    .store--vk { --store-light: #1056a1; --store-dark: #0c407c; --store-border: #679ee0; }
+    .store-logo { display: block; flex: 0 0 auto; width: clamp(2.15rem, 3.6vw, 3rem); aspect-ratio: 1; }
+    .store-action { display: block; margin-bottom: .12rem; color: #e4eef9; font-size: .875rem; line-height: 1.25; }
+    .store-name { display: block; font: 800 clamp(1.12rem, 2.1vw, 1.55rem)/1.12 var(--heading); letter-spacing: -.025em; }
+
+    .site-footer {
+      flex-wrap: wrap;
+      min-height: 4.4rem;
+      padding-block: 1.1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .legal { display: flex; flex-wrap: wrap; gap: .65rem 1.45rem; }
+    .legal a { text-decoration-color: #617589; text-underline-offset: .24em; }
+    .legal a:hover { color: #155ebd; }
+
+    @media (max-width: 59rem) {
+      .hero { min-height: 25rem; }
+    }
+
+    @media (max-width: 44rem) {
+      .container { width: calc(100% - 2.25rem); }
+      .site-header { min-height: 4.4rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+        min-height: auto;
+        padding-block: 2.1rem 1.7rem;
+        text-align: center;
+      }
+
+      .eyebrow { justify-content: center; margin-bottom: .85rem; letter-spacing: .09em; }
+      .eyebrow::before { width: 1rem; }
+      h1 { font-size: clamp(3.3rem, 12vw, 5.4rem); }
+      .intro { margin: 1.2rem auto 0; }
+      .illustration { width: min(100%, 33rem); justify-self: center; padding-inline: .5rem; }
+      .platforms { margin-bottom: 1.6rem; }
+    }
+
+    @media (max-width: 35rem) {
+      .store-list { grid-template-columns: 1fr; gap: .65rem; }
+      .store { padding-inline: .85rem; gap: .9rem; }
+      .store-logo { width: 2.65rem; }
+      .store-name { font-size: 1.4rem; }
+      .platforms-header, .site-footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="scenery" aria-hidden="true"></div>
+    <header class="site-header container">
+      <div class="studio">Fun<span>play</span></div>
+      <a class="header-link" href="#play">Где играть</a>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-labelledby="game-title">
+        <div>
+          <p class="eyebrow">Головоломка с автобусами</p>
+          <h1 id="game-title">Parking <span>Puzzle</span></h1>
+          <p class="intro">Освобождайте выезд с парковки и подавайте автобусы к пассажирам нужного цвета.</p>
+        </div>
+
+        <figure class="illustration">
+          <div class="scene">
+            <img src="media/parking-scene.webp"
+                 srcset="media/parking-scene-small.webp 640w, media/parking-scene.webp 1120w"
+                 sizes="(max-width: 44rem) calc(100vw - 3.25rem), (max-width: 77rem) 53vw, 36rem"
+                 width="1120" height="630" alt="Разноцветные автобусы и пассажиры на парковке"
+                 fetchpriority="high">
+          </div>
+          <div class="icon-frame">
+            <img src="media/game-icon.webp" width="512" height="512" alt="Иконка Parking Puzzle с синим автобусом">
+          </div>
+        </figure>
+      </section>
+
+      <section id="play" class="platforms" aria-labelledby="platforms-title">
+        <div class="platforms-header">
+          <h2 id="platforms-title">Где играть</h2>
+          <p class="platform-status">Ссылки на игру появятся позже.</p>
+        </div>
+        <ul class="store-list">
+          <li>
+            <button type="button" class="store store--rustore" disabled>
+              <img class="store-logo" src="media/rustore.svg" width="48" height="48" alt="">
+              <span><span class="store-action">Скачать в</span> <span class="store-name">RuStore</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="store store--huawei" disabled>
+              <img class="store-logo" src="media/appgallery.svg" width="48" height="48" alt="">
+              <span><span class="store-action">Скачать в</span> <span class="store-name">AppGallery</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="store store--vk" disabled>
+              <img class="store-logo" src="media/vk.svg" width="48" height="48" alt="">
+              <span><span class="store-action">Играть в</span> <span class="store-name">ВК Игры</span></span>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <span>© Funplay</span>
+      <nav class="legal" aria-label="Правовая информация">
+        <a href="privacy-policy.html">Политика конфиденциальности</a>
+        <a href="data-subject-rights.html">Права на персональные данные</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

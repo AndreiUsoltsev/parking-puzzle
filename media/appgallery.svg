@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#f42b4a"/>
+      <stop offset="1" stop-color="#c6002e"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#red)"/>
+  <path d="M16 13.5a8 8 0 0 0 16 0" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.4"/>
+  <text x="24" y="34" fill="#fff" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing=".35" text-anchor="middle">HUAWEI</text>
+</svg>
