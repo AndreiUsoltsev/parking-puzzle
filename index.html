@@ -76,6 +76,8 @@
     .site-header { min-height: 5.25rem; border-bottom: 1px solid var(--line); }
 
     .studio {
+      color: inherit;
+      text-decoration: none;
       color: #172f49;
       font: 800 1.5rem/1 var(--heading);
       letter-spacing: -.035em;
@@ -211,11 +213,10 @@
       letter-spacing: -.025em;
     }
 
-    .platform-status { margin: 0; color: var(--muted); font-size: .9rem; }
 
     .store-list {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 22rem);
       gap: .85rem;
       margin: 0;
       padding: 0;
@@ -241,10 +242,9 @@
       text-align: left;
     }
 
-    .store:disabled { opacity: 1; cursor: default; }
-    .store--rustore { --store-light: #18476f; --store-dark: #112e49; --store-border: #648fc2; }
+    .store { text-decoration: none; }
+    .store:hover { filter: brightness(1.2); }
     .store--huawei { --store-light: #63293d; --store-dark: #3a1c30; --store-border: #ad637a; }
-    .store--vk { --store-light: #1056a1; --store-dark: #0c407c; --store-border: #679ee0; }
     .store-logo { display: block; flex: 0 0 auto; width: clamp(2.15rem, 3.6vw, 3rem); aspect-ratio: 1; }
     .store-action { display: block; margin-bottom: .12rem; color: #e4eef9; font-size: .875rem; line-height: 1.25; }
     .store-name { display: block; font: 800 clamp(1.12rem, 2.1vw, 1.55rem)/1.12 var(--heading); letter-spacing: -.025em; }
@@ -298,7 +298,7 @@
   <div class="page">
     <div class="scenery" aria-hidden="true"></div>
     <header class="site-header container">
-      <div class="studio">Fun<span>play</span></div>
+      <a class="studio" href="/" aria-label="Devear — главная">Dev<span>ear</span></a>
       <a class="header-link" href="#play">Где играть</a>
     </header>
 
@@ -327,33 +327,20 @@
       <section id="play" class="platforms" aria-labelledby="platforms-title">
         <div class="platforms-header">
           <h2 id="platforms-title">Где играть</h2>
-          <p class="platform-status">Ссылки на игру появятся позже.</p>
         </div>
         <ul class="store-list">
           <li>
-            <button type="button" class="store store--rustore" disabled>
-              <img class="store-logo" src="media/rustore.svg" width="48" height="48" alt="">
-              <span><span class="store-action">Скачать в</span> <span class="store-name">RuStore</span></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="store store--huawei" disabled>
+            <a class="store store--huawei" href="https://appgallery.huawei.com/app/C120109185">
               <img class="store-logo" src="media/appgallery.svg" width="48" height="48" alt="">
               <span><span class="store-action">Скачать в</span> <span class="store-name">AppGallery</span></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="store store--vk" disabled>
-              <img class="store-logo" src="media/vk.svg" width="48" height="48" alt="">
-              <span><span class="store-action">Играть в</span> <span class="store-name">ВК Игры</span></span>
-            </button>
+            </a>
           </li>
         </ul>
       </section>
     </main>
 
     <footer class="site-footer container">
-      <span>© Funplay</span>
+      <span>© Devear</span>
       <nav class="legal" aria-label="Правовая информация">
         <a href="privacy-policy.html">Политика конфиденциальности</a>
         <a href="data-subject-rights.html">Права на персональные данные</a>
